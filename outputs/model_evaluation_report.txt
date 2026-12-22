@@ -1,0 +1,88 @@
+
+FLIGHT DELAY PREDICTION - MODEL EVALUATION REPORT
+
+Project: Flight Delay Prediction Using Machine Learning
+
+Target Variable:
+Delayed = 1 (Arrival delay greater than 15 minutes)
+Delayed = 0 (Arrival delay of 15 minutes or less)
+
+Dataset:
+Flight_Delay.csv
+
+Models Evaluated:
+1. Logistic Regression
+2. Random Forest
+
+----------------------------------------
+MODEL PERFORMANCE COMPARISON
+----------------------------------------
+
+              Model  Accuracy  Precision  Recall  F1 Score
+Logistic Regression    0.9731     0.9731  1.0000    0.9864
+      Random Forest    0.6280     0.9781  0.6318    0.7677
+
+----------------------------------------
+ROC-AUC SCORES
+----------------------------------------
+
+              Model  ROC_AUC
+Logistic Regression   0.5829
+      Random Forest   0.5855
+
+----------------------------------------
+LOGISTIC REGRESSION CLASSIFICATION REPORT
+----------------------------------------
+
+              precision    recall  f1-score   support
+
+           0       0.00      0.00      0.00      2591
+           1       0.97      1.00      0.99     93788
+
+    accuracy                           0.97     96379
+   macro avg       0.49      0.50      0.49     96379
+weighted avg       0.95      0.97      0.96     96379
+
+
+Confusion Matrix:
+[[    0  2591]
+ [    0 93788]]
+
+----------------------------------------
+RANDOM FOREST CLASSIFICATION REPORT
+----------------------------------------
+
+              precision    recall  f1-score   support
+
+           0       0.04      0.49      0.07      2591
+           1       0.98      0.63      0.77     93788
+
+    accuracy                           0.63     96379
+   macro avg       0.51      0.56      0.42     96379
+weighted avg       0.95      0.63      0.75     96379
+
+
+Confusion Matrix:
+[[ 1266  1325]
+ [34531 59257]]
+
+----------------------------------------
+BEST MODEL
+----------------------------------------
+
+Selected Model: Logistic Regression
+
+Selection Criterion: F1 Score
+
+----------------------------------------
+CONCLUSION
+----------------------------------------
+
+Two machine learning classification algorithms were trained
+and evaluated for flight delay prediction.
+
+The models were compared using Accuracy, Precision, Recall,
+F1 Score and ROC-AUC.
+
+The model with the higher F1 Score was selected as the
+best-performing model.

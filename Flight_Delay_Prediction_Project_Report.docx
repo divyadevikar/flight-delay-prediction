@@ -1,0 +1,206 @@
+# FLIGHT DELAY PREDICTION USING MACHINE LEARNING
+
+## 1. Introduction
+
+The objective of this project is to develop a Machine Learning classification system that predicts whether a flight will be delayed or arrive on time.
+
+The project uses historical airline data and machine learning algorithms to identify patterns associated with flight delays.
+
+Two classification algorithms were implemented:
+- Logistic Regression
+- Random Forest Classifier
+
+## 2. Project Objectives
+
+- Prepare and clean flight-related data.
+- Handle missing values.
+- Perform feature engineering.
+- Encode categorical variables.
+- Train classification models.
+- Evaluate model performance.
+- Save the trained model for future use.
+
+## 3. Dataset Description
+
+**Dataset:** Flight Delay Dataset  
+**File:** Flight_Delay.csv
+
+Important dataset columns include:
+- Date
+- DayOfWeek
+- Airline
+- Origin
+- Destination
+- CRSArrTime
+- Distance
+- ArrDelay
+
+The dataset contains flight schedule, airline, airport, route, and delay information.
+
+## 4. Tools and Technologies
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Joblib
+- Jupyter Notebook
+
+## 5. Data Preparation
+
+The following preprocessing operations were performed:
+
+- Examined dataset structure and missing values.
+- Removed cancelled flights.
+- Removed records with missing arrival delay.
+- Converted the Date column into datetime format.
+- Extracted Month and Weekday features.
+- Selected relevant flight-related features.
+- Removed records with missing selected feature values.
+
+## 6. Target Variable Creation
+
+A binary target variable named `Delayed` was created.
+
+Classification criteria:
+
+- Delayed (1): Arrival delay greater than 15 minutes.
+- On Time (0): Arrival delay of 15 minutes or less.
+
+Cancelled flights were excluded from the modelling dataset.
+
+## 7. Feature Engineering and Encoding
+
+The following features were used:
+
+- DayOfWeek
+- Month
+- Weekday
+- CRSArrTime
+- UniqueCarrier
+- Airline
+- FlightNum
+- Origin
+- Org_Airport
+- Dest
+- Dest_Airport
+- Distance
+
+OneHotEncoder was used to transform categorical variables into numerical representations.
+
+StandardScaler was applied to numerical features.
+
+## 8. Model Building
+
+Two machine learning classification algorithms were trained.
+
+### Logistic Regression
+
+Logistic Regression was implemented as the first classification model.
+
+### Random Forest Classifier
+
+Random Forest was implemented using:
+- 100 estimators
+- Maximum depth: 15
+- Random state: 42
+- Balanced class weights
+
+The dataset was divided into training and testing sets using an 80:20 split.
+
+Stratified sampling was applied to maintain class distribution.
+
+## 9. Model Evaluation
+
+Both models were evaluated using:
+
+- Accuracy
+- Precision
+- Recall
+- F1 Score
+- ROC-AUC
+
+### Model Performance Comparison
+
+| Metric | Logistic Regression | Random Forest |
+|---|---:|---:|
+| Accuracy | 97.31% | 62.80% |
+| Precision | 97.31% | 97.81% |
+| Recall | 100.00% | 63.18% |
+| F1 Score | 98.64% | 76.77% |
+| ROC-AUC | 0.5829 | 0.5855 |
+
+## 10. Confusion Matrix
+
+Confusion matrices were generated for both models to examine:
+
+- True Positives
+- True Negatives
+- False Positives
+- False Negatives
+
+The visualizations are saved in the outputs folder.
+
+## 11. ROC Curve Analysis
+
+ROC curves were generated to compare the classification performance of both models across different classification thresholds.
+
+ROC-AUC results:
+
+- Logistic Regression: 0.5829
+- Random Forest: 0.5855
+
+Although Logistic Regression achieved a higher F1 score, Random Forest achieved a slightly higher ROC-AUC.
+
+The relatively low ROC-AUC values indicate limited class discrimination and suggest that further model improvement is required.
+
+## 12. Best Model Selection
+
+Logistic Regression was selected as the best model based on its F1 score.
+
+Performance:
+- Accuracy: 97.31%
+- Precision: 97.31%
+- Recall: 100%
+- F1 Score: 98.64%
+
+However, its ROC-AUC of 0.5829 indicates that the model should not yet be considered a reliable operational flight-delay predictor.
+
+Further investigation of class distribution, prediction probabilities, feature leakage, and classification thresholds is recommended.
+
+## 13. Model Serialization
+
+The selected Logistic Regression model was saved using Joblib.
+
+Saved file:
+
+`flight_delay_model.pkl`
+
+This allows the trained model to be loaded without repeating the complete training process.
+
+## 14. Project Deliverables
+
+1. Jupyter Notebook containing data preparation and model training.
+2. Saved machine learning model.
+3. Model comparison CSV.
+4. ROC-AUC results CSV.
+5. Classification evaluation report.
+6. Confusion matrix visualizations.
+7. ROC curve visualization.
+8. Project documentation.
+
+## 15. Conclusion
+
+This project demonstrates the application of supervised machine learning techniques to flight delay classification.
+
+Logistic Regression achieved the highest F1 score among the evaluated models, while Random Forest achieved a slightly higher ROC-AUC.
+
+The evaluation also highlights the importance of using multiple performance metrics rather than relying only on accuracy.
+
+Further investigation and model improvement are necessary before deploying the system in a real airline environment.
+
+## Author
+
+**Divya Devikar**

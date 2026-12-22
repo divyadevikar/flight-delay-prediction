@@ -1,0 +1,3 @@
+Model,ROC_AUC
+Logistic Regression,0.5828982045895177
+Random Forest,0.5854837182825281
